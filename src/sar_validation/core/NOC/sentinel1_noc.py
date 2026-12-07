@@ -31,8 +31,8 @@ except ImportError as exc:  # pragma: no cover - dependency error path
     ) from exc
 
 
-DEFAULT_NOC_DIR = Path("./")
-DEFAULT_DATA_DIR = Path("/Users/cossu/data/Sentinel-1")
+NOC_INPUT_DIR = Path("./noc_input")
+SAR_DATA_DIR = Path("./noc_input/Sentinel-1")
 
 
 @dataclass(frozen=True)
@@ -326,8 +326,8 @@ def weighted_direction_average(values: np.ndarray, counts: np.ndarray, equal_wei
 def noc_l2_sentinel1(
     files: list[str | Path],
     *,
-    atm_file: str | Path = DEFAULT_NOC_DIR / "atm_attn_360_180_12.dat",
-    lut_file: str | Path = DEFAULT_NOC_DIR / "gmf_cmod5n_vv.dat",
+    atm_file: str | Path = NOC_INPUT_DIR / "atm_attn_360_180_12.dat",
+    lut_file: str | Path = NOC_INPUT_DIR / "gmf_cmod5n_vv.dat",
     options: NocOptions = NocOptions(),
 ) -> np.ndarray:
     """Derive NOC correction factors for Sentinel-1 VV sigma0."""
@@ -514,12 +514,12 @@ def noc_l2_sentinel1(
 
 
 def run_main(
-    data_base_folder: str | Path = DEFAULT_DATA_DIR,
+    data_base_folder: str | Path = SAR_DATA_DIR,
     filename_pattern: str = "s1a-ew-ocn-vv*.nc",
     output_dir: str | Path = "noc_output",
     *,
-    atm_file: str | Path = DEFAULT_NOC_DIR / "atm_attn_360_180_12.dat",
-    lut_file: str | Path = DEFAULT_NOC_DIR / "gmf_cmod5n_vv.dat",
+    atm_file: str | Path = NOC_INPUT_DIR / "atm_attn_360_180_12.dat",
+    lut_file: str | Path = NOC_INPUT_DIR / "gmf_cmod5n_vv.dat",
     save_plot: bool = True,
 ) -> np.ndarray:
     """CLI equivalent of main.m."""
@@ -567,11 +567,11 @@ def run_main(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Compute Sentinel-1 NOC correction factors.")
-    parser.add_argument("--data-base-folder", default=str(DEFAULT_DATA_DIR))
+    parser.add_argument("--data-base-folder", default=str(SAR_DATA_DIR))
     parser.add_argument("--filename-pattern", default="s1a-ew-ocn-vv*.nc")
     parser.add_argument("--output-dir", default="noc_output")
-    parser.add_argument("--atm-file", default=str(DEFAULT_NOC_DIR / "atm_attn_360_180_12.dat"))
-    parser.add_argument("--lut-file", default=str(DEFAULT_NOC_DIR / "gmf_cmod5n_vv.dat"))
+    parser.add_argument("--atm-file", default=str(NOC_INPUT_DIR / "atm_attn_360_180_12.dat"))
+    parser.add_argument("--lut-file", default=str(NOC_INPUT_DIR / "gmf_cmod5n_vv.dat"))
     parser.add_argument("--no-plot", action="store_true", help="Skip PNG generation.")
     return parser
 
